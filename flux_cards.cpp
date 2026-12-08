@@ -39,18 +39,16 @@ void shuffle_cards(vector<Card *> &flux_deck)
 int main()
 {
 
-	// Get a different random number each time the program runs
+	
 	srand(time(0));
-	// create a vector of pointers to a card struct
-	// in real life we do not make copies of cards as we play, so it makes sense to use pointers
+	
 	vector<Card *> flux_deck;
 
-	// populate the vector with cards
 	create_deck(flux_deck);
 
-	// shuffle the cards
+	
 	cout << "Before Shuffle" << endl;
-	// test with the first few
+	
 	test_shuffle(flux_deck);
 
 	shuffle_cards(flux_deck);
@@ -132,7 +130,7 @@ void create_deck(vector<Card *> &flux_deck)
 		suit = get_suit();
 		charge = get_charge(i);
 
-		// put a new card on the heap and assign it to a pointer
+		
 		Card *theCard = new Card{value, suit, charge};
 		flux_deck.push_back(theCard);
 	}
@@ -140,16 +138,19 @@ void create_deck(vector<Card *> &flux_deck)
 
 void test_shuffle(vector<Card *> &flux_deck)
 {
-	// notice the two different ways of writing the values of the cards
-	for (int i = 0; i < 5; i++)
-	{
-		cout << flux_deck[i]->value << " of " << (*flux_deck[i]).suit << " with a " << (*flux_deck[i]).charge << " charge" << endl;
-	}
+    for (int i = 0; i < 5; i++)
+    {
+        cout << flux_deck[i]->value
+             << " of " << flux_deck[i]->suit
+             << " with a "
+             << (flux_deck[i]->charge ? "Positive" : "Negative")
+             << " charge" << endl;
+    }
 }
 
 
 
-// return the value for each card
+
 char get_value()
 {
 	char values[5] = {'A', 'B', 'C', 'D', 'E'};
@@ -157,16 +158,16 @@ char get_value()
 	return values[randomNum];
 }
 
-// return the suit for each card
+
 string get_suit()
 {
 	string suits[5] = {"Mercury", "Venus", "Mars", "Jupiter", "Saturn"};
-	// Generate a random number between 0 and 4
+	
 	int randomNum = rand() % 5;
 	return suits[randomNum];
 }
 
-// get the charge for each card
+
 bool get_charge(int counter)
 {
 	bool theCharge;
