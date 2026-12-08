@@ -11,26 +11,30 @@
 
 using namespace std;
 
+
+	
 struct Card
 {
-	char value;
-	string suit;
-	bool charge;
+    char value;
+    string suit;
+    bool charge;
 };
+
 
 bool get_charge(int counter);
 string get_suit();
 char get_value();
 void create_deck(vector<Card *> &flux_deck);
+void test_shuffle(vector<Card *> &flux_deck);
+void play_game(vector<Card *> &flux_deck);
+int get_card_value(char the_card_value);
+
+// Shuffle the deck
 void shuffle_cards(vector<Card *> &flux_deck)
 {
-	random_shufffle(Flux_deck.begin(), Flux_deck.end());
-};
-void shuffle_cards(vector<Card *> &flux_deck)
-{
-	static mt19937 rng(random_device{}());
-	shuffle(flux_deck.begin(), flux_deck.end(), rng);
-} // this function is only for demo purposes
+    static mt19937 rng(random_device{}());
+    shuffle(flux_deck.begin(), flux_deck.end(), rng);
+}
 
 int main()
 {
@@ -53,9 +57,18 @@ int main()
 	cout << "After Shuffle" << endl;
 	test_shuffle(flux_deck);
 	play_game(flux_deck);
+	for (Card* card : flux_deck)
+{
+    delete card;
+}
+
+flux_deck.clear();
+
+return 0;
 }
 
 void play_game(vector<Card *> &flux_deck)
+
 {
 	Card *computer_card = flux_deck[0];
 	Card *human_card = flux_deck[1];
@@ -74,6 +87,12 @@ void play_game(vector<Card *> &flux_deck)
 	{
 		cout << "A draw!";
 	}
+
+	for (Card *card : flux_deck)
+	{
+		delete card;
+	}
+	flux_deck.clear();
 }
 
 int get_card_value(char the_card_value)
